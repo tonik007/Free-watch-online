@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Video Loading...</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: #f0f2f5;
+            color: #333;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .container {
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            padding: 0px;
+            padding: 40px;
+            text-align: center;
+            max-width: 600px;
+            width: 90%;
+            margin-top: -30px;
+        }
+        h1 {
+            font-size: 2em;
+            margin-bottom: 10px;
+            color: #1a1a1a;
+        }
+        p {
+            font-size: 1.1em;
+            color: #555;
+            margin-top: 0;
+        }
+        .gif-container img {
+            max-width: auto;
+            height: auto;
+            margin-top: 20px;
+        }
+        #countdown-container {
+            font-size: 2em;
+            font-weight: 700;
+            color: #007bff;
+            margin-top: 20px;
+        }
+
+        .watch_now{
+            background-color: red;
+            color: white;
+            padding: 1px 16px;
+            border-radius: 9px;
+            font-weight: bold;
+            font-size: 24px;
+        }
+        .ads-container {
+            width: 100%;
+            margin-top: 0px;
+            margin: 20px 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .ad-banner {
+            width: 100%;
+            max-width: 728px; /* ব্যানার বিজ্ঞাপনের সাধারণ সাইজ */
+            height: 90px;
+            background-color: #e8e8e8;
+            border: 1px dashed #bbb;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1em;
+            color: #888;
+            margin-top: -18px;
+            margin-bottom: 20px;
+        }
+        .bottom-ads {
+            width: 100%;
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+        }
+        .bottom-ad-unit {
+            width: 300px;
+            height: 250px;
+            background-color: #e8e8e8;
+            border: 1px dashed #bbb;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 0.9em;
+            color: #888;
+            margin: 10px;
+        }
+
+        #cta-button {
+            padding: 15px 30px;
+            font-size: 1.2em;
+            font-weight: bold;
+            background-color: red;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 20px;
+            display: none; /* শুরুতে বাটনটি লুকানো থাকবে */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="ads-container">
+        <div class="ad-banner">
+            <p>Adsterra Banner Ad (728x90)</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <h1>Loading Your Content...</h1>
+        <p>Your requested content will be available shortly. Please wait.</p>
+        <div class="gif-container">
+            <img src="Loading Now Loading GIF - Loading Now Loading Complete - Discover & Share GIFs (1).gif" alt="Loading GIF">
+        </div>
+        <br>
+        <div id="countdown-container">
+          Wait <span id="countdown">7</span> seconds <span class="watch_now">WATCH</span> Full Video...
+        </div>
+        <button id="cta-button">Play Now</button>
+    </div>
+
+    <div class="ads-container bottom-ads">
+        <div class="bottom-ad-unit">
+            <p>অন্যান্য বিজ্ঞাপন (300x250)</p>
+        </div>
+        <div class="bottom-ad-unit">
+            <p>অন্যান্য বিজ্ঞাপন (300x250)</p>
+        </div>
+    </div>
+
+    <script>
+        // 👉 আপনার CPA_URL এবং FINAL_URL এখানে দিন
+        const CPA_URL   = 'https://www.google.com';
+        const FINAL_URL = 'https://example.com/your-final-page';
+
+        let countdownValue = 5;
+        const countdownElement = document.getElementById('countdown');
+        const ctaButton = document.getElementById('cta-button');
+
+        // পেজ লোড হওয়ার সাথে সাথে একটি নতুন ট্যাবে বিজ্ঞাপন ওপেন করুন
+        // window.onload = () => {
+        //      try { 
+        //         window.open(CPA_URL, '_blank'); 
+        //     } catch(e) {
+        //         console.error("Could not open new window:", e);
+        //     }
+        // };
+
+         
+
+        // প্রতি সেকেন্ডে কাউন্টডাউন আপডেট করুন
+        const interval = setInterval(() => {
+            countdownValue--;
+            countdownElement.textContent = countdownValue;
+
+            if (countdownValue <= 0) {
+                clearInterval(interval);
+                // কাউন্টডাউন শেষ হলে কাউন্টডাউন টেক্সট লুকান এবং বাটনটি দেখান
+                document.getElementById('countdown-container').style.display = 'none';
+                ctaButton.style.display = 'inline-block';
+            }
+        }, 1000);
+
+        // বাটনে ক্লিক করলে CPA URL খুলবে এবং বর্তমান পেজ FINAL_URL-এ রিডাইরেক্ট হবে
+        ctaButton.addEventListener('click', () => {
+            try { 
+                window.open(CPA_URL, '_blank'); 
+            } catch(e) {
+                console.error("Could not open new window:", e);
+            }
+            // ব্যবহারকারী ক্লিক করার পর চূড়ান্ত URL-এ রিডাইরেক্ট করুন
+            window.location.replace(FINAL_URL);
+        });
+    </script>
+</body>
+</html>
